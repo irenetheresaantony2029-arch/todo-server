@@ -107,10 +107,13 @@ jobs:
         uses: appleboy/scp-action@v1
         with:
           host: ${{ secrets.EC2_HOST }}
-          username: ${{ secrets.EC2_USERNAMEEC2_USERNAME || 'ubuntu' }}
+          username: ${{ secrets.EC2_USERNAME || 'ubuntu' }}
           key: ${{ secrets.EC2_SSH_KEY }}
+          port: 22
           source: docker-compose.prod.yml
           target: ${{ env.DEPLOY_DIR }}
+
+      - name: Deploy on EC2
 
       - name: Deploy on EC2
         uses: appleboy/ssh-action@v1
