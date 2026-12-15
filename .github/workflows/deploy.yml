@@ -114,8 +114,6 @@ jobs:
           target: ${{ env.DEPLOY_DIR }}
 
       - name: Deploy on EC2
-
-      - name: Deploy on EC2
         uses: appleboy/ssh-action@v1
         env:
           ECR_REGISTRY: ${{ steps.ecr.outputs.registry }}
